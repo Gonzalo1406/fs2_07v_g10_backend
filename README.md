@@ -15,11 +15,15 @@ La API corre por defecto en `http://127.0.0.1:8080`, el destino configurado en e
 | `POST` | `/api/v1/usuarios/registro` | Público; crea rol `CLIENTE` |
 | `POST` | `/api/v1/auth/login` | Público; entrega access y refresh JWT |
 | `POST` | `/api/v1/auth/refresh` | Público con refresh token válido |
+| `POST` | `/api/v1/boletas` | Público para el checkout actual; recalcula totales y verifica stock |
+| `GET` | `/api/v1/boletas` y `/api/v1/boletas/{id}` | Administrador |
 | `GET` | `/api/v1/usuarios` y `/api/v1/usuarios/{id}` | Administrador |
 | `PATCH` | `/api/v1/usuarios/{id}/rol?rol=ADMINISTRADOR\|VENDEDOR\|CLIENTE` | Administrador |
 | `DELETE` | `/api/v1/usuarios/{id}` | Administrador; desactiva la cuenta |
 
 Los nombres de campos de producto (`idProducto`, `imagenUrl`, `categoria`) y usuario (`idUsuario`, `email`, `rol`) coinciden con los adaptadores del frontend. La autenticación usa contraseñas BCrypt, JWT firmado, vencimiento de access token y refresh token rotatorio. El frontend actual conserva el access token en `sessionStorage`; puede seguir funcionando aunque todavía no consuma `/auth/refresh`.
+
+El checkout envía el formato de orden que ya usa el frontend. La API vuelve a buscar precios y nombres en la base, calcula el descuento Duoc y los totales, y descuenta stock solo en órdenes pagadas. El resultado de pago sigue siendo una simulación del frontend; no se procesa un cobro real.
 
 Swagger queda en `http://127.0.0.1:8080/swagger-ui/index.html` y OpenAPI en `/v3/api-docs`.
 
