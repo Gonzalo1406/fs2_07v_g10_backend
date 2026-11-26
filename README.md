@@ -31,6 +31,21 @@ Swagger queda en `http://127.0.0.1:8080/swagger-ui/index.html` y OpenAPI en `/v3
 
 La aplicación crea/actualiza tablas con Hibernate y carga seis productos demo solo cuando las tablas de categorías/productos están vacías. La cuenta administradora inicial es opcional y solo se crea cuando se definen `APP_ADMIN_EMAIL` y `APP_ADMIN_PASSWORD` en el entorno.
 
+### Prueba local aislada
+
+El perfil `local-test` usa H2 en memoria, crea un esquema temporal y lo elimina al cerrar el proceso. Sirve para probar rutas y permisos sin conectar MariaDB ni AWS:
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE = 'local-test'
+$env:SERVER_PORT = '8081'
+$env:JWT_SECRET = (openssl rand -base64 32)
+$env:APP_ADMIN_EMAIL = 'admin@local.test'
+$env:APP_ADMIN_PASSWORD = 'define-una-clave-solo-para-esta-prueba'
+mvn spring-boot:run
+```
+
+Usa el puerto 8081 para no interferir con el túnel que ocupa 8080. Swagger local queda en `http://127.0.0.1:8081/swagger-ui/index.html`.
+
 ## Inicio local en PowerShell
 
 Primero define una clave aleatoria para JWT y las variables de conexión. No guardes valores reales en este ZIP ni en Git:
