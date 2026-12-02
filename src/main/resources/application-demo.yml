@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/levelup;MODE=MariaDB
+    username: sa
+    password: ${DEMO_DB_PASSWORD:}
+    driver-class-name: org.h2.Driver
+app:
+  bootstrap-admin:
+    reset: true
+server:
+  address: 127.0.0.1

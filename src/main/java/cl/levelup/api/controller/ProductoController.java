@@ -17,10 +17,10 @@ public class ProductoController {
     public ProductoController(CatalogoService catalogo) { this.catalogo = catalogo; }
     @GetMapping public List<ProductoResponse> listar() { return catalogo.listarProductos(); }
     @GetMapping("/{id}") public ProductoResponse obtener(@PathVariable Long id) { return catalogo.obtenerProducto(id); }
-    @PostMapping @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasAnyRole('ADMINISTRADOR','VENDEDOR')") @SecurityRequirement(name = "bearerAuth")
+    @PostMapping @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasRole('ADMINISTRADOR')") @SecurityRequirement(name = "bearerAuth")
     public ProductoResponse crear(@Valid @RequestBody ProductoRequest request) { return catalogo.crearProducto(request); }
-    @PutMapping("/{id}") @PreAuthorize("hasAnyRole('ADMINISTRADOR','VENDEDOR')") @SecurityRequirement(name = "bearerAuth")
+    @PutMapping("/{id}") @PreAuthorize("hasRole('ADMINISTRADOR')") @SecurityRequirement(name = "bearerAuth")
     public ProductoResponse actualizar(@PathVariable Long id, @Valid @RequestBody ProductoRequest request) { return catalogo.actualizarProducto(id, request); }
-    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @PreAuthorize("hasAnyRole('ADMINISTRADOR','VENDEDOR')") @SecurityRequirement(name = "bearerAuth")
+    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @PreAuthorize("hasRole('ADMINISTRADOR')") @SecurityRequirement(name = "bearerAuth")
     public void eliminar(@PathVariable Long id) { catalogo.eliminarProducto(id); }
 }

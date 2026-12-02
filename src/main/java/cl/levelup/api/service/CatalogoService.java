@@ -21,6 +21,7 @@ public class CatalogoService {
     public CatalogoService(CategoriaRepository categorias, ProductoRepository productos) { this.categorias = categorias; this.productos = productos; }
 
     public List<CategoriaResponse> listarCategorias() { return categorias.findAll().stream().map(CatalogoService::respuestaCategoria).toList(); }
+    public CategoriaResponse obtenerCategoria(Long id) { return respuestaCategoria(buscarCategoria(id)); }
     public List<ProductoResponse> listarProductos() { return productos.findAll().stream().map(CatalogoService::respuestaProducto).toList(); }
     public ProductoResponse obtenerProducto(Long id) { return respuestaProducto(buscarProducto(id)); }
 
@@ -56,6 +57,7 @@ public class CatalogoService {
                 : categorias.findByNombreIgnoreCase(request.categoria().nombre().trim())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "La categoría indicada no existe."));
         producto.setNombre(request.nombre().trim()); producto.setDescripcion(request.descripcion());
+        producto.setCodigo(request.codigo().trim().toUpperCase(java.util.Locale.ROOT)); producto.setFabricante(request.fabricante());
         producto.setPrecio(request.precio()); producto.setStock(request.stock());
         producto.setImagenUrl(request.imagenUrl() == null ? "" : request.imagenUrl().trim()); producto.setCategoria(categoria);
         return respuestaProducto(productos.save(producto));
@@ -65,6 +67,6 @@ public class CatalogoService {
     private Categoria buscarCategoria(Long id) { return categorias.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Categoría no encontrada.")); }
     public static CategoriaResponse respuestaCategoria(Categoria c) { return new CategoriaResponse(c.getIdCategoria(), c.getNombre(), c.getDescripcion()); }
     public static ProductoResponse respuestaProducto(Producto p) {
-        return new ProductoResponse(p.getIdProducto(), p.getNombre(), p.getDescripcion(), p.getPrecio(), p.getStock(), p.getImagenUrl(), respuestaCategoria(p.getCategoria()));
+        return new ProductoResponse(p.getIdProducto(), p.getCodigo(), p.getFabricante(), p.getNombre(), p.getDescripcion(), p.getPrecio(), p.getStock(), p.getImagenUrl(), respuestaCategoria(p.getCategoria()));
     }
 }

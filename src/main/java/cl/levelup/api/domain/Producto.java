@@ -12,6 +12,8 @@ import java.math.BigDecimal;
 public class Producto {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idProducto;
+    @Column(length = 40, unique = true) private String codigo;
+    @Column(length = 150) private String fabricante;
     @Column(nullable = false, length = 150) private String nombre;
     @Column(length = 2000) private String descripcion;
     @Column(nullable = false, precision = 12, scale = 2) private BigDecimal precio;

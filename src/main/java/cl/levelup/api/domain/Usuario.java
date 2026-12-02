@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "usuarios")
@@ -20,4 +21,7 @@ public class Usuario {
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20) private Rol rol = Rol.CLIENTE;
     @Column(nullable = false) private boolean activo = true;
     @Column(nullable = false) private LocalDateTime fechaRegistro = LocalDateTime.now();
+    private LocalDate fechaNacimiento;
+    private Integer puntos = 0;
+    @Column(unique = true, length = 40) private String codigoPropio;
 }

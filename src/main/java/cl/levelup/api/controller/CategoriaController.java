@@ -16,6 +16,7 @@ public class CategoriaController {
     private final CatalogoService catalogo;
     public CategoriaController(CatalogoService catalogo) { this.catalogo = catalogo; }
     @GetMapping public List<CategoriaResponse> listar() { return catalogo.listarCategorias(); }
+    @GetMapping("/{id}") public CategoriaResponse obtener(@PathVariable Long id) { return catalogo.obtenerCategoria(id); }
     @PostMapping @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasRole('ADMINISTRADOR')") @SecurityRequirement(name = "bearerAuth")
     public CategoriaResponse crear(@Valid @RequestBody CategoriaRequest request) { return catalogo.crearCategoria(request); }
     @PutMapping("/{id}") @PreAuthorize("hasRole('ADMINISTRADOR')") @SecurityRequirement(name = "bearerAuth")

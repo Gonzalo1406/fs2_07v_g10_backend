@@ -1,0 +1,112 @@
+[
+  {
+    "codigo": "JM001",
+    "fabricante": "Catan Studio / Kosmos",
+    "categoria": "Juegos de Mesa",
+    "nombre": "Catan",
+    "precio": 29990,
+    "descripcion": "Un clásico juego de estrategia donde los jugadores compiten por colonizar y expandirse en la isla de Catan. Ideal para 3-4 jugadores.",
+    "stock": 18,
+    "imagenUrl": "/img/JM001.jpg"
+  },
+  {
+    "codigo": "JM002",
+    "fabricante": "Hans im Glück",
+    "categoria": "Juegos de Mesa",
+    "nombre": "Carcassonne",
+    "precio": 24990,
+    "descripcion": "Un juego de colocación de fichas donde los jugadores construyen el paisaje alrededor de la fortaleza medieval. Ideal para 2-5 jugadores.",
+    "stock": 4,
+    "imagenUrl": "/img/JM002.jpg"
+  },
+  {
+    "codigo": "AC001",
+    "fabricante": "Microsoft",
+    "categoria": "Accesorios",
+    "nombre": "Controlador Inalámbrico Xbox Series X",
+    "precio": 59990,
+    "descripcion": "Experiencia de juego cómoda con botones mapeables y respuesta táctil mejorada. Compatible con consolas Xbox y PC.",
+    "stock": 25,
+    "imagenUrl": "/img/AC001.jpg"
+  },
+  {
+    "codigo": "AC002",
+    "fabricante": "HyperX",
+    "categoria": "Accesorios",
+    "nombre": "Auriculares Gamer HyperX Cloud II",
+    "precio": 79990,
+    "descripcion": "Sonido envolvente de calidad con micrófono desmontable y almohadillas de espuma viscoelástica.",
+    "stock": 2,
+    "imagenUrl": "/img/AC002.jpg"
+  },
+  {
+    "codigo": "CO001",
+    "fabricante": "Sony Interactive Entertainment",
+    "categoria": "Consolas",
+    "nombre": "PlayStation 5",
+    "precio": 549990,
+    "descripcion": "La consola de última generación de Sony, con gráficos impresionantes y tiempos de carga ultrarrápidos.",
+    "stock": 12,
+    "imagenUrl": "/img/CO001.jpg"
+  },
+  {
+    "codigo": "CG001",
+    "fabricante": "ASUS",
+    "categoria": "Computadores Gamers",
+    "nombre": "PC Gamer ASUS ROG Strix",
+    "precio": 1299990,
+    "descripcion": "Un potente equipo diseñado para los gamers más exigentes, con componentes de alto rendimiento.",
+    "stock": 7,
+    "imagenUrl": "/img/CG001.jpg"
+  },
+  {
+    "codigo": "SG001",
+    "fabricante": "Secretlab",
+    "categoria": "Sillas Gamers",
+    "nombre": "Silla Gamer Secretlab Titan",
+    "precio": 349990,
+    "descripcion": "Máximo confort con soporte ergonómico y personalización ajustable para sesiones prolongadas.",
+    "stock": 30,
+    "imagenUrl": "/img/SG001.jpg"
+  },
+  {
+    "codigo": "MS001",
+    "fabricante": "Logitech",
+    "categoria": "Mouse",
+    "nombre": "Mouse Gamer Logitech G502 HERO",
+    "precio": 49990,
+    "descripcion": "Sensor de alta precisión y botones personalizables para un control preciso.",
+    "stock": 5,
+    "imagenUrl": "/img/MS001.jpg"
+  },
+  {
+    "codigo": "MP001",
+    "fabricante": "Razer",
+    "categoria": "Mousepad",
+    "nombre": "Mousepad Razer Goliathus Extended Chroma",
+    "precio": 29990,
+    "descripcion": "Área de juego amplia con iluminación RGB personalizable y superficie suave y uniforme.",
+    "stock": 9,
+    "imagenUrl": "/img/MP001.jpg"
+  },
+  {
+    "codigo": "PP001",
+    "fabricante": "Level-Up Gamer (producción propia)",
+    "categoria": "Poleras Personalizadas",
+    "nombre": "Polera Gamer Personalizada 'Level-Up'",
+    "precio": 14990,
+    "descripcion": "Una camiseta cómoda y estilizada, personalizable con tu gamer tag o diseño favorito.",
+    "stock": 0,
+    "imagenUrl": "/img/PP001.jpg"
+  },
+  {
+    "codigo": "ST001",
+    "fabricante": "Level-Up Gamer (servicio propio)",
+    "categoria": "Servicio Técnico",
+    "nombre": "Diagnóstico y mantención de PC gamer",
+    "precio": 34990,
+    "descripcion": "Revisión completa de tu equipo, limpieza interna, cambio de pasta térmica y optimización. Precio de ejemplo.",
+    "stock": 16,
+    "imagenUrl": "/img/ST001.jpg"
+  }
+]

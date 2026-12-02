@@ -9,9 +9,11 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
 public record ProductoRequest(Long idProducto,
+        @NotBlank @Size(max = 40) String codigo,
+        @Size(max = 150) String fabricante,
         @NotBlank @Size(max = 150) String nombre,
         @Size(max = 2000) String descripcion,
-        @NotNull @DecimalMin("0.00") BigDecimal precio,
+        @NotNull @DecimalMin(value="0.00", inclusive=false) BigDecimal precio,
         @NotNull @PositiveOrZero Integer stock,
         @Size(max = 1000) String imagenUrl,
         @NotNull @Valid CategoriaRef categoria) {

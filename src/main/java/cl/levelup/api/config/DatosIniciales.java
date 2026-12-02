@@ -9,6 +9,9 @@ import cl.levelup.api.repo.ProductoRepository;
 import cl.levelup.api.repo.UsuarioRepository;
 import java.math.BigDecimal;
 import java.util.List;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.type.TypeReference;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -19,40 +22,39 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 public class DatosIniciales {
     @Bean
     ApplicationRunner datosDemo(CategoriaRepository categorias, ProductoRepository productos,
-            UsuarioRepository usuarios, PasswordEncoder encoder,
+            UsuarioRepository usuarios, PasswordEncoder encoder, ObjectMapper mapper,
             @Value("${app.bootstrap-admin.email:}") String emailAdmin,
             @Value("${app.bootstrap-admin.password:}") String passwordAdmin,
+            @Value("${app.bootstrap-admin.reset:false}") boolean resetAdmin,
             @Value("${app.bootstrap-admin.nombre:Administrador}") String nombreAdmin,
             @Value("${app.bootstrap-admin.apellido:}") String apellidoAdmin) {
         return args -> {
-            List<String> nombres = List.of("Videojuegos", "Consolas", "Accesorios", "Computacion", "Sillas Gamer", "Monitores");
-            for (String nombre : nombres) {
-                if (categorias.findByNombreIgnoreCase(nombre).isEmpty()) {
+            List<ProductoDemo> catalogo = mapper.readValue(new ClassPathResource("catalogo-demo.json").getInputStream(), new TypeReference<List<ProductoDemo>>() {});
+            if (categorias.count() == 0 && productos.count() == 0) {
+                List<String> nombres = catalogo.stream().map(ProductoDemo::categoria).distinct().toList();
+                for (String nombre : nombres) {
                     Categoria categoria = new Categoria(); categoria.setNombre(nombre);
                     categoria.setDescripcion("Productos de " + nombre); categorias.save(categoria);
                 }
+                for (ProductoDemo d : catalogo) {
+                    Producto p = new Producto(); p.setCodigo(d.codigo()); p.setFabricante(d.fabricante());
+                    p.setNombre(d.nombre()); p.setDescripcion(d.descripcion()); p.setPrecio(d.precio());
+                    p.setStock(d.stock()); p.setImagenUrl(d.imagenUrl());
+                    p.setCategoria(categorias.findByNombreIgnoreCase(d.categoria()).orElseThrow()); productos.save(p);
+                }
             }
-            if (productos.count() == 0) {
-                crearProducto(productos, categorias, "EA Sports FC 26", "Producto gamer: EA Sports FC 26", "59990.00", 18, "Videojuegos");
-                crearProducto(productos, categorias, "PlayStation 5", "Producto gamer: PlayStation 5", "549990.00", 10, "Consolas");
-                crearProducto(productos, categorias, "Mouse Logitech G502", "Producto gamer: Mouse Logitech G502", "49990.00", 29, "Accesorios");
-                crearProducto(productos, categorias, "Teclado mecanico Gamer", "Producto gamer: Teclado mecanico Gamer", "69990.00", 15, "Computacion");
-                crearProducto(productos, categorias, "Silla Gamer", "Producto gamer: Silla Gamer", "149990.00", 8, "Sillas Gamer");
-                crearProducto(productos, categorias, "Monitor Gamer 144Hz", "Producto gamer: Monitor Gamer 144Hz", "189990.00", 12, "Monitores");
-            }
-            if (!emailAdmin.isBlank() && !passwordAdmin.isBlank() && !usuarios.existsByEmailIgnoreCase(emailAdmin)) {
-                Usuario admin = new Usuario(); admin.setNombre(nombreAdmin); admin.setApellido(apellidoAdmin);
+            if (!emailAdmin.isBlank() && !passwordAdmin.isBlank() && (resetAdmin || !usuarios.existsByEmailIgnoreCase(emailAdmin))) {
+                Usuario admin = usuarios.findByEmailIgnoreCase(emailAdmin).orElseGet(Usuario::new);
+                if (admin.getIdUsuario() != null && admin.getRol() != Rol.ADMINISTRADOR) {
+                    throw new IllegalStateException("La cuenta configurada no es administradora.");
+                }
+                admin.setNombre(nombreAdmin); admin.setApellido(apellidoAdmin);
                 admin.setEmail(emailAdmin.trim().toLowerCase()); admin.setPasswordHash(encoder.encode(passwordAdmin));
                 admin.setRol(Rol.ADMINISTRADOR); admin.setActivo(true); usuarios.save(admin);
             }
         };
     }
 
-    private static void crearProducto(ProductoRepository productos, CategoriaRepository categorias,
-            String nombre, String descripcion, String precio, int stock, String nombreCategoria) {
-        Categoria categoria = categorias.findByNombreIgnoreCase(nombreCategoria).orElseThrow();
-        Producto p = new Producto(); p.setNombre(nombre); p.setDescripcion(descripcion);
-        p.setPrecio(new BigDecimal(precio)); p.setStock(stock); p.setImagenUrl(""); p.setCategoria(categoria);
-        productos.save(p);
-    }
+    private record ProductoDemo(String codigo, String fabricante, String categoria, String nombre,
+            BigDecimal precio, String descripcion, int stock, String imagenUrl) {}
 }
